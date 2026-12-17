@@ -47,6 +47,7 @@ jobs:
 
       
   build-job:
+    needs: [Lint-job, test-job]
     runs-on: ubuntu-latest
 
     steps:

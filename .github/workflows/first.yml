@@ -50,6 +50,10 @@ jobs:
     needs: [Lint-job, test-job]
     runs-on: ubuntu-latest
 
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -72,20 +76,14 @@ jobs:
         with:
           name: react-build
           path: dist/
-          retention-days: 7        
-
-  deployment-job:
-    needs: [Lint-job, test-job, build-job]
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v5
+          retention-days: 7 
 
       - name: install vercel cli
         run: npm install --global vercel
         
       - name: deployment on vercel
-        run: vercel --prod --yes --token="${{ secrets.SHANKY }}"
+        run: vercel deploy dist--prod --yes --token="${{ secrets.SHANKY }}"          
+
+
 
          
